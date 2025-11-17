@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez-nous</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        section {
+            background-color: #f9f9f9;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+            margin-top: 70px; 
+        }
+
+        section h2 {
+            font-size: 2.4rem;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        section fieldset {
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        section label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.6rem;
+            color: #555;
+        }
+
+        section input, section textarea, section select {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.4rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #f4f4f4;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        section input:focus, section textarea:focus, section select:focus {
+            border: 1px solid #27ae60;
+        }
+
+        section textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        section button {
+            width: 100%;
+            padding: 15px;
+            background-color: #27ae60;
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        section button:hover {
+            background-color: #218c53;
+        }
+
+        section .error {
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+
+
+
+
+
+
+
+
+<header>
+    <h1>Contactez-nous</h1>
+    <ul class="menu">
+        <li><a href="Page1.html">Accueil</a></li>
+        <li><a href="Page2.html">Contact</a></li>
+    </ul>
+</header>
+
+<main>
+    <section>
+        <h2>Formulaire de Contact</h2>
+
+        <form id="contactForm" onsubmit="return validateForm();">
+            <fieldset>
+                <h3>Informations Personnelles</h3>
+
+                <label for="firstname">Nom :</label>
+                <input type="text" id="firstname" name="firstname" maxlength="60">
+                <span class="error" id="firstnameError"></span>
+
+                <label for="lastname">Prénom :</label>
+                <input type="text" id="lastname" name="lastname" maxlength="60">
+                <span class="error" id="lastnameError"></span>
+
+                <label for="email">Adresse Email :</label>
+                <input type="email" id="email" name="email">
+                <span class="error" id="emailError"></span>
+
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password">
+                <span class="error" id="passwordError"></span>
+            </fieldset>
+
+            <fieldset>
+                <h3>Votre demande</h3>
+
+                <label for="sujet">Choisissez un sujet :</label>
+                <select id="sujet" name="sujet" onchange="updateSecondList()">
+                    <option value="">--Sélectionnez un sujet--</option>
+                    <option value="IA éthique">IA éthique</option>
+                    <option value="Applications de l'IA">Applications de l'IA</option>
+                </select>
+                <div id="sujetError" class="error"></div>
+
+                <label for="detailSujet">Détails :</label>
+                <select id="detailSujet" name="detailSujet">
+                    <option value="">--Sélectionnez un détail--</option>
+                </select>
+                <div id="detailSujetError" class="error"></div>
+
+                <label>Domaines d’intérêt :</label>
+                <input type="checkbox" id="ethique" name="interet" value="Ethique">
+                <label for="ethique">Éthique</label>
+                <input type="checkbox" id="technologie" name="interet" value="Technologie">
+                <label for="technologie">Technologie</label>
+                <input type="checkbox" id="société" name="interet" value="Société">
+                <label for="société">Société</label>
+                <div id="interetError" class="error"></div>
+
+                <label for="commentaires">Commentaires :</label>
+                <textarea id="commentaires" name="commentaires" rows="5" cols="25"></textarea>
+                <div id="commentairesError" class="error"></div>
+
+                <button type="submit">Valider</button>
+            </fieldset>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <div class="services_list">
+        <div class="service">
+            <img src="images/email.png" alt="">
+            <h2>Mail</h2>
+            <p>médiasetvérité@gmail.com</p>
+        </div>
+        <div class="service">
+            <img src="images/call.png" alt="">
+            <h2>Numéro</h2>
+            <p>+33 982536514</p>
+        </div>
+        <hr>
+    </div>
+    <p class="footer_text">Réalisé par <span>TABAKOVIC Harun</span></p>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+
+function updateSecondList() {
+    const sujet = document.getElementById('sujet').value; // Obtenir la valeur sélectionnée dans le menu déroulant 'sujet'
+    const detailSujet = document.getElementById('detailSujet'); // Référencer l'élément du menu déroulant 'detailSujet'
+    detailSujet.innerHTML = ''; // Vider les options existantes dans 'detailSujet'
+
+    // Ajouter des options selon la valeur sélectionnée dans 'sujet'
+    if (sujet === 'IA éthique') {
+        // Si 'IA éthique' est sélectionné, ajouter des options pertinentes
+        detailSujet.innerHTML = '<option value="Conséquences éthiques">Conséquences éthiques</option><option value="Normes et Régulations">Normes et Régulations</option>';
+
+    } else if (sujet === 'Applications de l\'IA') {
+        // Si 'Applications de l\'IA' est sélectionné, ajouter des options pertinentes
+        detailSujet.innerHTML = '<option value="Automatisation">Automatisation</option><option value="Industrie">Industrie</option>';
+    }
+}
+
+
+
+
+
+
+
+function validateForm() {
+    let isValid = true;
+
+    // Valider les champs de texte (prénom, nom, email, mot de passe)
+    const fields = ['firstname', 'lastname', 'email', 'password'];
+    fields.forEach(function(field) {
+        const input = document.getElementById(field);
+        const error = document.getElementById(field + 'Error');
+        // Vérifier si le champ est vide
+        if (input.value.trim() === '') {
+            error.textContent = 'Ce champ est requis.'; // Message d'erreur si vide
+            isValid = false;
+        } else {
+            error.textContent = ''; // Effacer le message d'erreur si rempli
+        }
+    });
+
+    // valider le menu déroulant 
+    const sujet = document.getElementById('sujet');
+    const sujetError = document.getElementById('sujetError');
+    if (sujet.value === '') {
+        sujetError.textContent = 'Veuillez sélectionner un sujet.'; // Si aucun sujet n'est sélectionné
+        isValid = false;
+    } else {
+        sujetError.textContent = ''; // Effacer le message d'erreur si un sujet est sélectionné
+    }
+
+    // Valider le menu déroulant "détails du sujet"
+    const detailSujet = document.getElementById('detailSujet');
+    const detailSujetError = document.getElementById('detailSujetError');
+    if (detailSujet.value === '') {
+        detailSujetError.textContent = 'Veuillez sélectionner un détail.'; // Si aucun détail n'est sélectionné
+        isValid = false;
+    } else {
+        detailSujetError.textContent = ''; // Effacer le message d'erreur si un détail est sélectionné
+    }
+
+    // Retourner vrai si tout est valide, sinon retourner faux
+    return isValid;
+}
+
+</script>
+
+</html>
